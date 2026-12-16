@@ -1,6 +1,6 @@
 // Chotki service worker: caches the app so it works fully offline.
 // If you ever change index.html, bump CACHE (e.g. chotki-v2) so phones refresh.
-var CACHE = "chotki-v1";
+var CACHE = "chotki-v2";
 var FILES = ["./", "./index.html", "./manifest.json", "./icon.png"];
 
 self.addEventListener("install", function (e) {

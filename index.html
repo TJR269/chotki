@@ -21,44 +21,101 @@ display:flex;flex-direction:column;align-items:center;justify-content:center;
 padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);
 touch-action:manipulation;user-select:none;-webkit-user-select:none;overflow:hidden;
 overscroll-behavior:none}
+button{font:inherit;color:inherit}
 .cap{font-style:italic;font-size:clamp(13px,3.6vw,16px);color:var(--dim);text-align:center;
 margin:0 0 6px;letter-spacing:.02em;line-height:1.4;max-width:30em}
-.sz{display:flex;gap:8px;margin:0 0 4px}
-.sz button{font:inherit;font-size:14px;color:var(--dim);background:none;border:1px solid #3a3226;
-border-radius:999px;padding:6px 16px;letter-spacing:.06em;cursor:pointer;min-width:52px}
-.sz button.on{color:var(--cream);border-color:var(--gold)}
-svg{width:min(94vw,52vh,480px);height:auto;display:block}
-.k .b{stroke:#000;stroke-width:.6;transition:stroke .35s}
-.k .h{fill:var(--gold);opacity:0;transition:opacity .35s}
+svg{width:min(94vw,58vh,480px);height:auto;display:block}
+
+/* knots */
+#cord{transition:stroke 1.4s}
+.k .b{stroke:#000;stroke-width:.6;transition:stroke .45s}
+.k .h{fill:var(--gold);opacity:0;transition:opacity .45s;transform-box:fill-box;transform-origin:center}
 .k.d .b{stroke:var(--gold);stroke-width:1.5}
 .k.d .h{opacity:.32}
 .k.n .h{fill:var(--cream);animation:p 1.8s ease-in-out infinite}
 .k.n .b{stroke:var(--cream);stroke-width:1.2}
-@keyframes p{0%,100%{opacity:.1}50%{opacity:.6}}
+.k.d.j .h{animation:jg 1.1s ease-out}
+.k.d.j .b{animation:jb 1.1s ease-out}
+.k.w .h{animation:wv 1.6s ease-in-out both}
 .k{cursor:pointer}
-#btn{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .08s}
-#btn:active{transform:scale(.965)}
-#btn .r{stroke:url(#gg);transition:stroke .4s}
-#cr{stroke:var(--gold);transition:stroke .4s,opacity .4s}
-.fin #cr{stroke:var(--cream)}
-.fin #btn{cursor:default}
+@keyframes p{0%,100%{opacity:.1}50%{opacity:.6}}
+@keyframes jg{0%{opacity:.85;transform:scale(1.55)}100%{opacity:.32;transform:scale(1)}}
+@keyframes jb{0%{stroke:#f3e6c4}100%{stroke:#d9b96a}}
+@keyframes wv{0%{opacity:.32}35%{opacity:.85}100%{opacity:.5}}
+
+/* centre button */
+#btn{cursor:pointer;transform-box:fill-box;transform-origin:center;
+transition:transform .26s cubic-bezier(.2,.8,.3,1.25)}
+#btn.down{transform:scale(.955);transition:transform .07s ease-out}
+#btn .r{stroke:url(#gg)}
+#cr{stroke:var(--gold);transition:stroke .4s}
+#glow{fill:#e8cf8a;opacity:0;pointer-events:none}
+#rip{fill:none;stroke:var(--cream);stroke-width:2;vector-effect:non-scaling-stroke;opacity:0;
+pointer-events:none;transform-box:fill-box;transform-origin:center}
+#btn.pulse #glow{animation:gl .45s ease-out}
+#btn.pulse #rip{animation:rp .8s ease-out}
+#btn.pulse #cr{animation:cf .45s ease-out}
+@keyframes gl{0%{opacity:0}25%{opacity:.26}100%{opacity:0}}
+@keyframes rp{0%{opacity:.5;transform:scale(.3)}100%{opacity:0;transform:scale(1.28)}}
+@keyframes cf{0%{stroke:#d9b96a}30%{stroke:#fff3d2}100%{stroke:#d9b96a}}
+
+/* count + message */
 .cnt{font-size:clamp(34px,10vw,54px);letter-spacing:.06em;margin:2px 0 0;
 font-variant-numeric:tabular-nums;color:var(--cream)}
 .cnt i{font-style:normal;color:var(--dim);font-size:.55em;margin-left:.1em}
 .msg{min-height:1.5em;margin:2px 0 10px;font-size:clamp(14px,4vw,17px);
-font-style:italic;color:var(--gold);text-align:center}
-#rs{font:inherit;font-size:15px;color:var(--dim);background:none;
-border:1px solid #3a3226;border-radius:999px;padding:9px 26px;letter-spacing:.08em;cursor:pointer}
-#rs:active{color:var(--cream);border-color:var(--gold)}
-.fin #rs{color:var(--cream);border-color:var(--gold)}
-@media (prefers-reduced-motion:reduce){.k.n .h{animation:none;opacity:.4}}
+font-style:italic;color:var(--gold);text-align:center;opacity:0;transition:opacity 1.2s}
+#rs{font-size:15px;color:var(--cream);background:none;border:1px solid var(--gold);
+border-radius:999px;padding:9px 26px;letter-spacing:.08em;cursor:pointer;visibility:hidden}
+
+/* completed rope */
+.fin #cord{stroke:#5a4a28}
+.fin .k.d .h{opacity:.5}
+.fin .k.d .b{stroke:#e6cb86}
+.fin #cr{stroke:var(--cream)}
+.fin #btn{cursor:default}
+.fin .msg{opacity:1}
+.fin #rs{visibility:visible}
+
+/* settings */
+#gear{position:fixed;top:calc(env(safe-area-inset-top) + 8px);right:10px;width:44px;height:44px;
+background:none;border:0;color:var(--dim);display:flex;align-items:center;justify-content:center;cursor:pointer}
+#gear svg{width:22px;height:22px}
+#gear:active{color:var(--cream)}
+#ov{position:fixed;inset:0;background:rgba(5,4,3,.66);display:none;align-items:flex-end;justify-content:center}
+#ov.open{display:flex;animation:fi .2s ease-out}
+#pn{width:100%;max-width:460px;background:#17120d;border-top:1px solid #3a3226;
+border-radius:18px 18px 0 0;padding:20px 22px calc(20px + env(safe-area-inset-bottom));
+animation:su .26s ease-out}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;
+padding:12px 0;border-bottom:1px solid #261f17;font-size:17px}
+.row small{display:block;color:var(--dim);font-size:12px;font-style:italic;margin-top:2px}
+.tg{width:48px;height:28px;border-radius:999px;border:1px solid #3a3226;background:#0d0b09;
+position:relative;cursor:pointer;flex:none;transition:background .2s,border-color .2s}
+.tg span{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+background:var(--dim);transition:transform .2s,background .2s}
+.tg[aria-checked="true"]{border-color:var(--gold);background:#2a2114}
+.tg[aria-checked="true"] span{transform:translateX(20px);background:var(--gold)}
+.sz{display:flex;gap:6px}
+.sz button{font-size:14px;color:var(--dim);background:none;border:1px solid #3a3226;
+border-radius:999px;padding:6px 13px;letter-spacing:.04em;cursor:pointer;min-width:48px}
+.sz button.on{color:var(--cream);border-color:var(--gold)}
+.act{display:block;width:100%;margin-top:14px;font-size:16px;letter-spacing:.04em;
+color:var(--dim);background:none;border:1px solid #3a3226;border-radius:999px;padding:11px;cursor:pointer}
+.act.arm{color:var(--cream);border-color:var(--gold)}
+#cl{border-color:transparent;margin-top:4px}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes su{from{transform:translateY(24px);opacity:0}to{transform:none;opacity:1}}
+
+/* haptic fallback input (iOS) */
+#hl{position:fixed;left:0;bottom:0;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+
+/* animations off (setting, or system "reduce motion" by default) */
+.na *,.na *::before{animation:none!important;transition:none!important}
+.na #btn.down{transform:none}
+.na .k.n .h{opacity:.4}
 </style></head><body>
 <p class="cap">Lord Jesus Christ, Son of God, have mercy on me, a sinner.</p>
-<div class="sz" id="sz">
-<button type="button" data-n="33">33</button>
-<button type="button" data-n="50">50</button>
-<button type="button" data-n="100">100</button>
-</div>
 <svg id="s" viewBox="0 0 400 400" role="img" aria-label="Prayer rope">
 <defs>
 <radialGradient id="w" cx=".35" cy=".3" r=".85">
@@ -70,26 +127,68 @@ border:1px solid #3a3226;border-radius:999px;padding:9px 26px;letter-spacing:.08
 <stop offset="0" stop-color="#e8cf8a"/><stop offset=".5" stop-color="#8a6d34"/>
 <stop offset="1" stop-color="#d9b96a"/></linearGradient>
 </defs>
-<circle cx="200" cy="200" r="160" fill="none" stroke="#1d1914" stroke-width="3"/>
+<circle id="cord" cx="200" cy="200" r="160" fill="none" stroke="#1d1914" stroke-width="3"/>
 <g id="ks"></g>
 <g stroke="#6b5a36" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".85">
 <path d="M200 5V27M193 11H207M195 19H205M196 25L204 22"/></g>
 <g id="btn"><circle class="r" cx="200" cy="200" r="98" fill="url(#bg)" stroke-width="3"/>
 <circle cx="200" cy="200" r="90" fill="none" stroke="#d9b96a" stroke-opacity=".25" stroke-width=".8"/>
+<circle id="glow" cx="200" cy="200" r="97"/>
+<circle id="rip" cx="200" cy="200" r="98"/>
 <g id="cr" fill="none" stroke-width="5" stroke-linecap="round" opacity=".92">
 <path d="M200 140V262M184 158H216M170 180H230M186 246L214 234"/></g></g>
 </svg>
 <div class="cnt" id="c">0<i>/ 100</i></div>
 <div class="msg" id="m">&nbsp;</div>
 <button id="rs" type="button">Begin again</button>
+
+<button id="gear" type="button" aria-label="Settings">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+<circle cx="12" cy="12" r="3.2"/>
+<path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M18.7 5.3l-2.1 2.1M7.4 16.6l-2.1 2.1"/></svg>
+</button>
+<div id="ov"><div id="pn" role="dialog" aria-label="Settings">
+<div class="row"><div>Haptic feedback<small>May not vibrate on iPhone</small></div>
+<button class="tg" id="tgh" type="button" role="switch" aria-checked="true" aria-label="Haptic feedback"><span></span></button></div>
+<div class="row"><div>Animations</div>
+<button class="tg" id="tga" type="button" role="switch" aria-checked="true" aria-label="Animations"><span></span></button></div>
+<div class="row"><div>Rope size</div>
+<div class="sz" id="sz">
+<button type="button" data-n="33">33</button>
+<button type="button" data-n="50">50</button>
+<button type="button" data-n="100">100</button></div></div>
+<button class="act" id="rset" type="button">Reset prayer counter</button>
+<button class="act" id="cl" type="button">Close</button>
+</div></div>
+<label id="hl" aria-hidden="true"><input type="checkbox" id="hs" switch tabindex="-1"></label>
+
 <script>
 (function(){
-var SIZES=[33,50,100],N=100,n=0,NS="http://www.w3.org/2000/svg",ks=[],g=document.getElementById("ks");
+var SIZES=[33,50,100],N=100,n=0,pv=0,NS="http://www.w3.org/2000/svg",ks=[],
+g=document.getElementById("ks"),B=document.body,btn=document.getElementById("btn"),
+hl=document.getElementById("hl"),canVib=(typeof navigator.vibrate==="function"),wt=0,at=0,armed=0;
+function $(i){return document.getElementById(i)}
 function E(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
 function ld(k){try{return localStorage.getItem(k)}catch(e){return null}}
 function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
-function load(){
-n=Math.min(N,Math.max(0,parseInt(ld("chotki_n_"+N),10)||0))}
+
+/* ---- saved preferences ---- */
+var S={haptic:ld("chotki_haptic")!=="0",anim:true},an=ld("chotki_anim");
+if(an===null){var rm=false;try{rm=window.matchMedia("(prefers-reduced-motion: reduce)").matches}catch(e){}S.anim=!rm}
+else S.anim=(an!=="0");
+function applyS(){
+B.classList.toggle("na",!S.anim);
+$("tgh").setAttribute("aria-checked",S.haptic?"true":"false");
+$("tga").setAttribute("aria-checked",S.anim?"true":"false")}
+
+/* ---- haptics: vibrate API where it exists, otherwise a best-effort iOS switch tick ---- */
+function buzz(p){
+if(!S.haptic)return;
+try{if(canVib){navigator.vibrate(p);return}}catch(e){}
+try{if(hl)hl.click()}catch(e){}}
+
+/* ---- rope ---- */
+function load(){n=Math.min(N,Math.max(0,parseInt(ld("chotki_n_"+N),10)||0))}
 function save(){sv("chotki_n_"+N,n)}
 function build(){
 while(g.firstChild)g.removeChild(g.firstChild);
@@ -105,28 +204,71 @@ k.appendChild(E("path",{"d":"M-4 -2Q0 -5 4 -2M-5 1Q0 -2 5 1M-4 4Q0 1 4 4M-1 -6L1
 "stroke":"#fff","stroke-opacity":".1","stroke-width":".8","stroke-linecap":"round"}));
 k.appendChild(E("circle",{"r":12,"fill":"#000","opacity":"0"}));
 (function(j){k.addEventListener("click",function(){
-n=(j==n-1)?j:j+1;save();draw()})})(i);
+n=(j==n-1)?j:j+1;save();draw(false)})})(i);
 g.appendChild(k);ks.push(k)}}
 function draw(){
-for(var i=0;i<N;i++){ks[i].setAttribute("class","k"+(i<n?" d":(i==n?" n":"")))}
-document.getElementById("c").innerHTML=n+"<i>/ "+N+"</i>";
-var f=n>=N;document.body.className=f?"fin":"";
-document.getElementById("m").textContent=f?"Amen. The prayer rope is complete.":"\u00a0";
+var adv=(n===pv+1);
+for(var i=0;i<N;i++){
+ks[i].setAttribute("class","k"+(i<n?" d":(i==n?" n":""))+((adv&&i==n-1)?" j":""))}
+$("c").innerHTML=n+"<i>/ "+N+"</i>";
+var f=n>=N;B.classList.toggle("fin",f);
+$("m").textContent=f?"Prayer rope completed.":"\u00a0";
 var b=document.querySelectorAll("#sz button");
-for(var j=0;j<b.length;j++){b[j].className=(parseInt(b[j].getAttribute("data-n"),10)==N)?"on":""}}
-function setSize(v){N=v;sv("chotki_size",N);load();build();draw()}
-var sz=parseInt(ld("chotki_size"),10);
-if(SIZES.indexOf(sz)>=0)N=sz;
+for(var j=0;j<b.length;j++){b[j].className=(parseInt(b[j].getAttribute("data-n"),10)==N)?"on":""}
+if(adv&&f)celebrate();
+pv=n}
+function celebrate(){
+if(!S.anim)return;
+for(var i=0;i<N;i++){ks[i].firstChild.style.animationDelay=Math.round(i*1400/N)+"ms";
+ks[i].setAttribute("class",ks[i].getAttribute("class")+" w")}
+clearTimeout(wt);
+wt=setTimeout(function(){for(var i=0;i<ks.length;i++){
+ks[i].firstChild.style.animationDelay="";
+ks[i].setAttribute("class",ks[i].getAttribute("class").replace(" w",""))}},3400)}
+function pulse(){
+if(!S.anim)return;
+btn.classList.remove("pulse");void btn.getBoundingClientRect();btn.classList.add("pulse")}
+function setSize(v){N=v;sv("chotki_size",N);load();pv=n;build();draw()}
+function resetRope(){n=0;pv=0;save();draw()}
+
+/* ---- centre button ---- */
+btn.addEventListener("click",function(){
+if(n>=N)return;
+n++;save();
+buzz(n>=N?[18,70,18]:10);
+pulse();draw()});
+function dn(){if(n<N)btn.classList.add("down")}
+function up(){btn.classList.remove("down")}
+btn.addEventListener("pointerdown",dn);
+btn.addEventListener("pointerup",up);
+btn.addEventListener("pointercancel",up);
+btn.addEventListener("pointerleave",up);
+$("rs").addEventListener("click",resetRope);
+
+/* ---- settings ---- */
+function disarm(){armed=0;clearTimeout(at);var r=$("rset");r.textContent="Reset prayer counter";r.classList.remove("arm")}
+function openP(){$("ov").classList.add("open")}
+function closeP(){$("ov").classList.remove("open");disarm()}
+$("gear").addEventListener("click",openP);
+$("cl").addEventListener("click",closeP);
+$("ov").addEventListener("click",function(e){if(e.target===this)closeP()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")closeP()});
+$("tgh").addEventListener("click",function(){
+S.haptic=!S.haptic;sv("chotki_haptic",S.haptic?"1":"0");applyS();if(S.haptic)buzz(10)});
+$("tga").addEventListener("click",function(){
+S.anim=!S.anim;sv("chotki_anim",S.anim?"1":"0");applyS()});
 var bs=document.querySelectorAll("#sz button");
 for(var q=0;q<bs.length;q++){(function(b){b.addEventListener("click",function(){
 var v=parseInt(b.getAttribute("data-n"),10);if(v!=N)setSize(v)})})(bs[q])}
-document.getElementById("btn").addEventListener("click",function(){
-if(n>=N)return;n++;save();draw();
-if(navigator.vibrate)navigator.vibrate(n>=N?[40,60,40]:12)});
-document.getElementById("rs").addEventListener("click",function(){
-if(n>0&&n<N&&!confirm("Start the prayer rope again?"))return;
-n=0;save();draw()});
-load();build();draw();
+$("rset").addEventListener("click",function(){
+if(n>0&&n<N&&!armed){armed=1;this.textContent="Tap again to confirm";this.classList.add("arm");
+at=setTimeout(disarm,3000);return}
+disarm();resetRope();closeP()});
+
+/* ---- start ---- */
+var sz=parseInt(ld("chotki_size"),10);
+if(SIZES.indexOf(sz)>=0)N=sz;
+applyS();load();pv=n;build();draw();
 if("serviceWorker" in navigator&&(location.protocol=="https:"||location.hostname=="localhost")){
 window.addEventListener("load",function(){navigator.serviceWorker.register("service-worker.js").catch(function(){})})}
 })();
