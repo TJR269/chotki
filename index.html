@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0d0b09">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Chotki">
+<meta name="format-detection" content="telephone=no">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="manifest" href="manifest.json">
+<title>Chotki</title>
+<style>
+:root{--gold:#d9b96a;--cream:#f3e6c4;--ink:#0d0b09;--dim:#8c7f68}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:none}
+html,body{margin:0;height:100%;background:#0d0b09}
+body{position:fixed;inset:0;background:radial-gradient(ellipse at 50% 38%,#1b1611 0,#0d0b09 62%,#070605 100%);
+color:var(--cream);font-family:Georgia,"Times New Roman",serif;
+display:flex;flex-direction:column;align-items:center;justify-content:center;
+padding:env(safe-area-inset-top) 12px env(safe-area-inset-bottom);
+touch-action:manipulation;user-select:none;-webkit-user-select:none;overflow:hidden;
+overscroll-behavior:none}
+.cap{font-style:italic;font-size:clamp(13px,3.6vw,16px);color:var(--dim);text-align:center;
+margin:0 0 6px;letter-spacing:.02em;line-height:1.4;max-width:30em}
+.sz{display:flex;gap:8px;margin:0 0 4px}
+.sz button{font:inherit;font-size:14px;color:var(--dim);background:none;border:1px solid #3a3226;
+border-radius:999px;padding:6px 16px;letter-spacing:.06em;cursor:pointer;min-width:52px}
+.sz button.on{color:var(--cream);border-color:var(--gold)}
+svg{width:min(94vw,52vh,480px);height:auto;display:block}
+.k .b{stroke:#000;stroke-width:.6;transition:stroke .35s}
+.k .h{fill:var(--gold);opacity:0;transition:opacity .35s}
+.k.d .b{stroke:var(--gold);stroke-width:1.5}
+.k.d .h{opacity:.32}
+.k.n .h{fill:var(--cream);animation:p 1.8s ease-in-out infinite}
+.k.n .b{stroke:var(--cream);stroke-width:1.2}
+@keyframes p{0%,100%{opacity:.1}50%{opacity:.6}}
+.k{cursor:pointer}
+#btn{cursor:pointer;transform-box:fill-box;transform-origin:center;transition:transform .08s}
+#btn:active{transform:scale(.965)}
+#btn .r{stroke:url(#gg);transition:stroke .4s}
+#cr{stroke:var(--gold);transition:stroke .4s,opacity .4s}
+.fin #cr{stroke:var(--cream)}
+.fin #btn{cursor:default}
+.cnt{font-size:clamp(34px,10vw,54px);letter-spacing:.06em;margin:2px 0 0;
+font-variant-numeric:tabular-nums;color:var(--cream)}
+.cnt i{font-style:normal;color:var(--dim);font-size:.55em;margin-left:.1em}
+.msg{min-height:1.5em;margin:2px 0 10px;font-size:clamp(14px,4vw,17px);
+font-style:italic;color:var(--gold);text-align:center}
+#rs{font:inherit;font-size:15px;color:var(--dim);background:none;
+border:1px solid #3a3226;border-radius:999px;padding:9px 26px;letter-spacing:.08em;cursor:pointer}
+#rs:active{color:var(--cream);border-color:var(--gold)}
+.fin #rs{color:var(--cream);border-color:var(--gold)}
+@media (prefers-reduced-motion:reduce){.k.n .h{animation:none;opacity:.4}}
+</style></head><body>
+<p class="cap">Lord Jesus Christ, Son of God, have mercy on me, a sinner.</p>
+<div class="sz" id="sz">
+<button type="button" data-n="33">33</button>
+<button type="button" data-n="50">50</button>
+<button type="button" data-n="100">100</button>
+</div>
+<svg id="s" viewBox="0 0 400 400" role="img" aria-label="Prayer rope">
+<defs>
+<radialGradient id="w" cx=".35" cy=".3" r=".85">
+<stop offset="0" stop-color="#4d463d"/><stop offset=".45" stop-color="#1a1714"/>
+<stop offset="1" stop-color="#050403"/></radialGradient>
+<radialGradient id="bg" cx=".5" cy=".4" r=".7">
+<stop offset="0" stop-color="#2a2118"/><stop offset="1" stop-color="#110d0a"/></radialGradient>
+<linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#e8cf8a"/><stop offset=".5" stop-color="#8a6d34"/>
+<stop offset="1" stop-color="#d9b96a"/></linearGradient>
+</defs>
+<circle cx="200" cy="200" r="160" fill="none" stroke="#1d1914" stroke-width="3"/>
+<g id="ks"></g>
+<g stroke="#6b5a36" stroke-width="2.2" stroke-linecap="round" fill="none" opacity=".85">
+<path d="M200 5V27M193 11H207M195 19H205M196 25L204 22"/></g>
+<g id="btn"><circle class="r" cx="200" cy="200" r="98" fill="url(#bg)" stroke-width="3"/>
+<circle cx="200" cy="200" r="90" fill="none" stroke="#d9b96a" stroke-opacity=".25" stroke-width=".8"/>
+<g id="cr" fill="none" stroke-width="5" stroke-linecap="round" opacity=".92">
+<path d="M200 140V262M184 158H216M170 180H230M186 246L214 234"/></g></g>
+</svg>
+<div class="cnt" id="c">0<i>/ 100</i></div>
+<div class="msg" id="m">&nbsp;</div>
+<button id="rs" type="button">Begin again</button>
+<script>
+(function(){
+var SIZES=[33,50,100],N=100,n=0,NS="http://www.w3.org/2000/svg",ks=[],g=document.getElementById("ks");
+function E(t,a){var e=document.createElementNS(NS,t);for(var k in a)e.setAttribute(k,a[k]);return e}
+function ld(k){try{return localStorage.getItem(k)}catch(e){return null}}
+function sv(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+function load(){
+n=Math.min(N,Math.max(0,parseInt(ld("chotki_n_"+N),10)||0))}
+function save(){sv("chotki_n_"+N,n)}
+function build(){
+while(g.firstChild)g.removeChild(g.firstChild);
+ks=[];
+var step=360/N,base=N==100?1:(N==50?1.4:1.6),bigf=N==100?1.35:1.25,div=N==33?11:10;
+for(var i=0;i<N;i++){
+var a=(-90+i*step)*Math.PI/180,x=200+160*Math.cos(a),y=200+160*Math.sin(a),
+big=((i+1)%div==0),s=base*(big?bigf:1),
+k=E("g",{"class":"k","transform":"translate("+x.toFixed(1)+" "+y.toFixed(1)+") scale("+s.toFixed(2)+")"});
+k.appendChild(E("circle",{"class":"h","r":11}));
+k.appendChild(E("circle",{"class":"b","r":7,"fill":"url(#w)"}));
+k.appendChild(E("path",{"d":"M-4 -2Q0 -5 4 -2M-5 1Q0 -2 5 1M-4 4Q0 1 4 4M-1 -6L1 6","fill":"none",
+"stroke":"#fff","stroke-opacity":".1","stroke-width":".8","stroke-linecap":"round"}));
+k.appendChild(E("circle",{"r":12,"fill":"#000","opacity":"0"}));
+(function(j){k.addEventListener("click",function(){
+n=(j==n-1)?j:j+1;save();draw()})})(i);
+g.appendChild(k);ks.push(k)}}
+function draw(){
+for(var i=0;i<N;i++){ks[i].setAttribute("class","k"+(i<n?" d":(i==n?" n":"")))}
+document.getElementById("c").innerHTML=n+"<i>/ "+N+"</i>";
+var f=n>=N;document.body.className=f?"fin":"";
+document.getElementById("m").textContent=f?"Amen. The prayer rope is complete.":"\u00a0";
+var b=document.querySelectorAll("#sz button");
+for(var j=0;j<b.length;j++){b[j].className=(parseInt(b[j].getAttribute("data-n"),10)==N)?"on":""}}
+function setSize(v){N=v;sv("chotki_size",N);load();build();draw()}
+var sz=parseInt(ld("chotki_size"),10);
+if(SIZES.indexOf(sz)>=0)N=sz;
+var bs=document.querySelectorAll("#sz button");
+for(var q=0;q<bs.length;q++){(function(b){b.addEventListener("click",function(){
+var v=parseInt(b.getAttribute("data-n"),10);if(v!=N)setSize(v)})})(bs[q])}
+document.getElementById("btn").addEventListener("click",function(){
+if(n>=N)return;n++;save();draw();
+if(navigator.vibrate)navigator.vibrate(n>=N?[40,60,40]:12)});
+document.getElementById("rs").addEventListener("click",function(){
+if(n>0&&n<N&&!confirm("Start the prayer rope again?"))return;
+n=0;save();draw()});
+load();build();draw();
+if("serviceWorker" in navigator&&(location.protocol=="https:"||location.hostname=="localhost")){
+window.addEventListener("load",function(){navigator.serviceWorker.register("service-worker.js").catch(function(){})})}
+})();
+</script></body></html>
